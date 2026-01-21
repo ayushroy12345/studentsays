@@ -1,0 +1,20 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // School payments collection - allow writes from website, restrict reads to admin
+    match /school_payments/{paymentId} {
+      // Allow anyone to create a new payment record (for the payment form)
+      allow create: if true;
+      
+      // Deny read, update, delete from client side (only accessible via Firebase Console or Admin SDK)
+      allow read, update, delete: if false;
+    }
+    
+    // Default deny all other collections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
